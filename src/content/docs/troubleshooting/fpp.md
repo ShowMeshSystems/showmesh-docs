@@ -50,6 +50,18 @@ showmesh-fpp-plugin status
 
 The plugin is not a supported production installation path. Do not attempt a broad FPP restart as a substitute for diagnosing its local status and credential boundary.
 
+## Symptom: ShowMesh says the plugin is not loaded or is too old
+
+The message names what failed, then the cause. For example:
+
+> This player does not report brightness because the ShowMesh plugin on it is not loaded or is too old. Install or reinstall it in FPP's Plugin Manager.
+
+The first part changes with the action, such as `This FPP cannot be held dark` or `The gain on the player <id> was not set`. A night lighting fade names the players: `the ShowMesh plugin on <id> is not loaded or is too old`.
+
+The same message appears after an FPP system reflash, after the plugin was unloaded while FPP kept running, and when the installed plugin is too old for the request.
+
+Treat the player as not under ShowMesh brightness or weather delay control until this is fixed. In FPP's Plugin Manager, install or reinstall the ShowMesh plugin, then follow [Reinstall the plugin after an FPP reflash](../../integrations/fpp-plugin/#reinstall-the-plugin-after-an-fpp-reflash) to check the pairing and confirm ShowMesh sees it. The same steps apply when there was no reflash.
+
 ## Symptom: a Playlist reports not ready
 
 ```sh
