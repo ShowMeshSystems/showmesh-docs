@@ -34,6 +34,33 @@ A pairing stays open for ten minutes and can be used once. Wait for `paired`; `w
 
 The plugin receives its own scheduler credential. You save the coordinator address on the player, but do not enter or copy a bearer token. The helper reads `/etc/showmesh-fpp-plugin/credential` and requires mode `0600`; never use a human administrator token or put the plugin credential in a command, URL, or environment variable.
 
+## Reinstall the plugin after an FPP reflash
+
+Reinstall the ShowMesh plugin after you reflash FPP's system image. FPP's [10.3 release notes](https://github.com/FalconChristmas/fpp/releases/tag/10.3) say that after a reflash, native plugins built for the old FPP are not loaded until they are rebuilt or reinstalled. The ShowMesh plugin is a native plugin. ShowMesh has not tested these steps on FPP 10.3.
+
+Until the plugin loads again, FPP keeps playing its own schedule. These do not work on that player:
+
+- ShowMesh brightness control. The lights can run brighter than the display brightness you set.
+- The weather delay holding the lights dark.
+- Lighting fades.
+- Playlist updates.
+- The ShowMesh commands in FPP.
+
+Do this outside show hours, because restarting FPP stops playback.
+
+1. In FPP's Plugin Manager, reinstall the ShowMesh plugin. FPP's [plugin manual](https://manual.falconplayer.com/042-plugins/) says FPP prompts you to reinstall plugins after a system upgrade, and you can accept that prompt.
+2. Restart FPP if it asks.
+3. Open the plugin page and check the **Coordinator address** and pairing. The plugin's uninstall step deletes both. If either is missing or ShowMesh asks you to pair, save the address and [pair by code](#pair-by-code) again.
+4. Check that ShowMesh sees the plugin. In ShowMesh, open **Settings > Connections**, select the player, and read **Brightness**. You can also run:
+
+   ```sh
+   showmeshctl fpp brightness
+   ```
+
+   The player should show a reported brightness and no message that the plugin is not loaded. ShowMesh 0.2.0 does not have this command or the player's **Brightness** section.
+
+If the message stays, see [ShowMesh says the plugin is not loaded or is too old](../../troubleshooting/fpp/#symptom-showmesh-says-the-plugin-is-not-loaded-or-is-too-old).
+
 ## Check brightness and playlist reporting
 
 Connections and Live Control show each player's observed brightness. Set a brightness ceiling through ShowMesh or the CLI:
